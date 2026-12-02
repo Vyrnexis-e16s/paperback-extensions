@@ -7,15 +7,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: ${{ github.ref }}-${{ github.workflow }}
+  group: pages
   cancel-in-progress: true
 
 jobs:
-  bundle-deploy:
-    name: Bundle and Deploy
+  bundle:
+    name: Bundle
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Branch
@@ -33,12 +35,26 @@ jobs:
         run: npm test
       - name: Bundle Extensions
         run: npm run bundle
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Nest bundle under the branch path
+        if: startsWith(github.ref_name, '0.9/')
+        run: |
+          mkdir -p "public/${{ github.ref_name }}"
+          cp -R bundles/. "public/${{ github.ref_name }}/"
+      - name: Upload Pages artifact
+        if: startsWith(github.ref_name, '0.9/')
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: bundles
-          destination_dir: ${{ github.ref_name }}
-          keep_files: true
-          user_name: github-actions[bot]
-          user_email: github-actions[bot]@users.noreply.github.com
+          path: public
+
+  deploy:
+    name: Deploy GitHub Pages
+    needs: bundle
+    if: startsWith(github.ref_name, '0.9/')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
