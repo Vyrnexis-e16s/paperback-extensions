@@ -2,9 +2,9 @@
 
 Record pass/fail with date. Do not mark device-verified without doing these on a TestFlight device.
 
-1. Open the 0.9 homepage (`…/0.9/stable/` or `npm run serve`) and tap **Add Repository to Paperback**. Do not use the Inkdex URL.
-2. Confirm extensions appear, including at least one Everyone and one Mature 18+ source.
-3. Install MangaDex, Webtoon, one manhwa source, and one 18+ source.
+1. Open the 0.9 homepage (`…/0.9/stable/` or `npm run serve`) and tap **Add to Paperback**. Do not use the Inkdex URL.
+2. Confirm extensions appear across more than one source category.
+3. Install MangaDex, Webtoon, one manhwa source, and one additional source from the list.
 4. Search a known public title on each.
 5. Open details, confirm cover, description, and chapter list.
 6. Open a paginated chapter and a long-strip chapter.

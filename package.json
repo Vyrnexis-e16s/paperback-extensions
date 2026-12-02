@@ -1,8 +1,8 @@
 {
   "name": "Paperback Extensions (0.9)",
   "repositoryName": "Paperback Extensions (0.9)",
-  "repositoryDescription": "Manga, manhwa, manhua, webtoon, novel, and classified 18+ sources for Paperback 0.9.",
-  "description": "Manga, manhwa, manhua, webtoon, novel, and classified 18+ sources for Paperback 0.9.",
+  "repositoryDescription": "Manga, manhwa, manhua, webtoon, and novel sources for Paperback 0.9.",
+  "description": "Manga, manhwa, manhua, webtoon, and novel sources for Paperback 0.9.",
   "private": true,
   "type": "module",
   "license": "GPL-3.0-or-later",

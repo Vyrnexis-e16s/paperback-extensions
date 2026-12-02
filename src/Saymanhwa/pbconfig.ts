@@ -4,8 +4,8 @@ import { ContentRating, ExtensionInfo, SourceIntents } from "@paperback/types";
 
 export default {
   name: "Saymanhwa",
-  description: "Adult pornhwa source for saymanhwa.net.",
-  version: "1.0.0",
+  description: "Paperback 0.9 source for saymanhwa.net.",
+  version: "1.0.1",
   icon: "icon.png",
   language: "en",
   contentRating: ContentRating.ADULT,
@@ -14,9 +14,6 @@ export default {
     SourceIntents.SEARCH_RESULT_PROVIDING,
     SourceIntents.CHAPTER_PROVIDING,
     SourceIntents.CLOUDFLARE_BYPASS_PROVIDING,
-  ],
-  badges: [
-    { label: "Adult", textColor: "#FFFFFF", backgroundColor: "#B71C1C" },
   ],
   developers: [{ name: "Vyrnexis-e16s" }],
 } satisfies ExtensionInfo;

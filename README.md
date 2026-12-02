@@ -1,20 +1,20 @@
 # Paperback Extensions (0.9)
 
-A maintained Paperback 0.9 source repository for manga, manhwa, manhua, webtoons, novels, and age-restricted titles. The build uses the public Paperback toolchain (`@paperback/toolchain` and `@paperback/types` 1.0.0-alpha.92), which is the same stack currently used by Inkdex and related 0.9 registries.
+This repository publishes a Paperback 0.9 source catalog. The bundles are produced with `@paperback/toolchain` and `@paperback/types` **1.0.0-alpha.92**, which is the same public stack used by current 0.9 registries such as Inkdex.
 
-The intended client is TestFlight **0.9 (209)**. **0.9 (208)** remains a regression target. Later 0.9 builds are untested until the types package is checked again. Paperback 0.8 cannot install these bundles. Build 208 states that downgrading is unsupported.
+The intended client is TestFlight **0.9 (209)**. Build **0.9 (208)** is kept as a regression target. Paperback 0.8 cannot install these bundles, and 208 warns that a downgrade is unsupported.
 
 ## Installation
 
-Open the following URL on a device running Paperback 0.9 and choose **Add Repository to Paperback**:
+On a device running Paperback 0.9, open:
 
 ```
 https://Vyrnexis-e16s.github.io/paperback-extensions/0.9/stable/
 ```
 
-That path is the registry root: it must contain `versioning.json` and `index.html`. A `github.com/...` source URL will not be accepted by the app.
+Use **Add to Paperback** on that page, or paste the same URL in Settings → Extensions. The app reads `versioning.json` from the Pages path. A `github.com` repository URL will not install.
 
-Until Pages is live, serve the local bundle on the same network as the phone:
+Until Pages is reachable, serve a local bundle on the same network as the phone:
 
 ```bash
 npm ci
@@ -22,15 +22,15 @@ npm run bundle
 npm run serve
 ```
 
-Open the printed address and add the repository from that page. Details are in [docs/installation](docs/installation/README.md).
+Further notes are in [docs/installation](docs/installation/README.md).
 
-## Scope and status
+## Scope
 
-417 unique sources are present after deduplication. 184 are classified for a general audience, 217 as mature / 18+, and 16 still lack a verified rating. Source identifiers follow upstream folder names so existing library rows continue to resolve when the original extension used the same ID. One documented collision is `ManhuaPlus_liliana` (`manhuaplus.org` versus `manhuaplus.com`).
+The catalog currently lists **418** unique source identifiers. Folder names follow upstream IDs so existing library rows continue to resolve when the original extension used the same identifier. One documented collision is `ManhuaPlus_liliana` (`manhuaplus.org` versus `manhuaplus.com`).
 
-Compilation, typechecking, identifier validation, and unit tests have passed. Live checks so far are limited to a small reachability sample. In-app verification on a TestFlight device is still pending. A successful compile is not treated as a successful read test.
+Compilation, typechecking, identifier validation, and unit tests have passed. Live checks so far are a reachability sample. In-app verification on a TestFlight device is still pending.
 
-Published types 1.0.0-alpha.92 expose `MangaInfo.contentType` as `'comic' | 'novel'` only. There is no documented webtoon field. Long-strip titles remain `comic`. Reader layout, Chapter Settings, and related 208/209 UI changes are handled by the app.
+Published types 1.0.0-alpha.92 expose `MangaInfo.contentType` as `'comic' | 'novel'` only. Long-strip titles remain `comic`. Reader layout is handled in the app.
 
 ## Licence
 

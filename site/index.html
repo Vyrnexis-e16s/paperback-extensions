@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paperback 0.9 catalog</title>
+    <meta
+      name="description"
+      content="A Paperback 0.9 source catalog hosted on GitHub Pages."
+    />
+    <link rel="icon" href="https://paperback.moe/pb-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #081210;
+        --panel: #101c19;
+        --paper: #e8dcc4;
+        --copper: #c17a3a;
+        --mist: #8fa89c;
+        --rule: rgba(232, 220, 196, 0.14);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      body {
+        font-family: "Atkinson Hyperlegible", Georgia, sans-serif;
+        font-size: 1.05rem;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+
+      .grain,
+      .gutters {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 8;
+      }
+
+      .grain {
+        opacity: 0.09;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+        animation: grain 1.4s steps(2) infinite;
+      }
+
+      .gutters::before,
+      .gutters::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--copper) 12%,
+          var(--rule) 50%,
+          var(--copper) 88%,
+          transparent
+        );
+        transform: scaleY(0);
+        transform-origin: top;
+        animation: draw 1.4s var(--ease) 0.2s forwards;
+      }
+
+      .gutters::before {
+        left: clamp(1rem, 6vw, 4.5rem);
+      }
+
+      .gutters::after {
+        right: clamp(1rem, 6vw, 4.5rem);
+      }
+
+      .stage {
+        position: relative;
+        z-index: 1;
+        width: min(1120px, calc(100% - 4.5rem));
+        margin: 0 auto;
+        padding: 4.5rem 0 6rem;
+      }
+
+      header {
+        display: grid;
+        gap: 1.25rem;
+        max-width: 38rem;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: rise 1s var(--ease) 0.15s forwards;
+      }
+
+      .mark {
+        display: flex;
+        align-items: baseline;
+        gap: 0.85rem;
+        color: var(--mist);
+        font-size: 0.92rem;
+      }
+
+      .mark b {
+        color: var(--copper);
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Fraunces, Georgia, serif;
+        font-optical-sizing: auto;
+        font-weight: 300;
+        font-size: clamp(2.8rem, 8vw, 5.6rem);
+        line-height: 0.92;
+        letter-spacing: -0.035em;
+      }
+
+      .lede {
+        margin: 0;
+        max-width: 34rem;
+        color: color-mix(in srgb, var(--paper) 78%, var(--mist));
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+      }
+
+      .btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.7rem 1.25rem;
+        border: 1px solid var(--copper);
+        border-radius: 999px;
+        background: var(--copper);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 180ms var(--ease),
+          background 180ms var(--ease),
+          color 180ms var(--ease);
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        background: var(--paper);
+        border-color: var(--paper);
+      }
+
+      .btn.ghost {
+        background: transparent;
+        color: var(--paper);
+      }
+
+      .btn:focus-visible,
+      .search:focus-visible,
+      .lang:focus-visible,
+      .card:focus-visible {
+        outline: 2px solid var(--copper);
+        outline-offset: 3px;
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem;
+        margin: 3.25rem 0 1.25rem;
+        opacity: 0;
+        animation: rise 1s var(--ease) 0.35s forwards;
+      }
+
+      .search,
+      .lang {
+        min-height: 48px;
+        border: 1px solid var(--rule);
+        border-radius: 0.4rem;
+        background: color-mix(in srgb, var(--panel) 80%, black);
+        color: var(--paper);
+        font: inherit;
+        padding: 0 1rem;
+      }
+
+      .lang {
+        min-width: 8.5rem;
+      }
+
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        color: var(--mist);
+        font-size: 0.92rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        padding: 0.7rem;
+        border: 1px solid var(--rule);
+        background: color-mix(in srgb, var(--panel) 88%, black);
+        color: inherit;
+        text-decoration: none;
+        min-height: 100%;
+        transition:
+          border-color 180ms var(--ease),
+          transform 180ms var(--ease);
+      }
+
+      .card:hover {
+        border-color: color-mix(in srgb, var(--copper) 70%, var(--rule));
+        transform: translateY(-2px);
+      }
+
+      .card img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        background: #13211d;
+        display: block;
+      }
+
+      .card strong {
+        font-weight: 700;
+        font-size: 0.98rem;
+        line-height: 1.25;
+      }
+
+      .card span {
+        color: var(--mist);
+        font-size: 0.82rem;
+      }
+
+      .empty {
+        grid-column: 1 / -1;
+        padding: 2.5rem 0;
+        color: var(--mist);
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--rule);
+        color: var(--mist);
+        font-size: 0.9rem;
+      }
+
+      @keyframes draw {
+        to {
+          transform: scaleY(1);
+        }
+      }
+
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes grain {
+        0%,
+        100% {
+          transform: translate(0);
+        }
+        50% {
+          transform: translate(-1%, 1%);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .stage {
+          width: min(100% - 2rem, 1120px);
+          padding-top: 2.75rem;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+
+        .gutters::before,
+        .gutters::after {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+
+        header,
+        .toolbar,
+        .gutters::before,
+        .gutters::after {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="gutters" aria-hidden="true"></div>
+    <main class="stage">
+      <header>
+        <p class="mark"><b>0.9</b> Paperback catalog</p>
+        <h1>Sources, kept in one place.</h1>
+        <p class="lede">
+          Add this GitHub Pages URL in Paperback 0.9. The app reads
+          <code>versioning.json</code> from this path; a github.com link will
+          not install.
+        </p>
+        <div class="actions">
+          <button class="btn" id="add" type="button">
+            Add to Paperback
+          </button>
+          <a class="btn ghost" href="#catalogue">Browse the list</a>
+        </div>
+      </header>
+
+      <section id="catalogue" aria-labelledby="catalogue-title">
+        <div class="toolbar">
+          <label class="sr" for="q">Search sources</label>
+          <input
+            class="search"
+            id="q"
+            type="search"
+            placeholder="Search by name"
+            autocomplete="off"
+          />
+          <label class="sr" for="lang">Language</label>
+          <select class="lang" id="lang" aria-label="Language">
+            <option value="">All languages</option>
+          </select>
+        </div>
+        <div class="meta">
+          <h2 id="catalogue-title">Catalogue</h2>
+          <p id="count">Loading sources…</p>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <footer>
+        <p id="build">Built with the Paperback 0.9 toolchain.</p>
+      </footer>
+    </main>
+    <style>
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+    </style>
+    <script>
+      const repoUrl = new URL(".", location.href).href;
+      const addBtn = document.getElementById("add");
+      const grid = document.getElementById("grid");
+      const count = document.getElementById("count");
+      const q = document.getElementById("q");
+      const lang = document.getElementById("lang");
+      const build = document.getElementById("build");
+      let sources = [];
+      let name = "Paperback Extensions (0.9)";
+
+      function iconFor(source) {
+        const file = source.icon || "icon.png";
+        return `${source.id}/static/${file}`;
+      }
+
+      function render() {
+        const query = q.value.trim().toLowerCase();
+        const language = lang.value;
+        const shown = sources.filter((source) => {
+          const hit =
+            !query ||
+            source.name.toLowerCase().includes(query) ||
+            source.id.toLowerCase().includes(query);
+          const langHit = !language || source.language === language;
+          return hit && langHit;
+        });
+        count.textContent = `${shown.length} of ${sources.length} sources`;
+        if (!shown.length) {
+          grid.innerHTML =
+            '<p class="empty">Nothing in the catalogue matches that search. Try a shorter name, or clear the field.</p>';
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        for (const source of shown) {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.tabIndex = 0;
+          const img = document.createElement("img");
+          img.loading = "lazy";
+          img.alt = "";
+          img.src = iconFor(source);
+          img.onerror = () => {
+            img.src = `${source.id}/${source.icon || "icon.png"}`;
+          };
+          const title = document.createElement("strong");
+          title.textContent = source.name;
+          const meta = document.createElement("span");
+          meta.textContent = source.language || "—";
+          card.append(img, title, meta);
+          frag.append(card);
+        }
+        grid.replaceChildren(frag);
+      }
+
+      addBtn.addEventListener("click", () => {
+        location.href = `paperback://addRepo?displayName=${encodeURIComponent(name)}&url=${encodeURIComponent(repoUrl)}`;
+      });
+
+      let timer = 0;
+      q.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(render, 120);
+      });
+      lang.addEventListener("change", render);
+
+      fetch("versioning.json")
+        .then((res) => {
+          if (!res.ok) throw new Error("versioning.json missing");
+          return res.json();
+        })
+        .then((data) => {
+          name = data.repository?.name || name;
+          document.title = name;
+          sources = Array.isArray(data.sources) ? data.sources : [];
+          const languages = [...new Set(sources.map((s) => s.language).filter(Boolean))].sort();
+          for (const code of languages) {
+            const option = document.createElement("option");
+            option.value = code;
+            option.textContent = code;
+            lang.append(option);
+          }
+          const built = data.builtWith?.toolchain || "1.0.0-alpha.92";
+          const when = data.buildTime
+            ? new Date(data.buildTime).toUTCString()
+            : "";
+          build.textContent = when
+            ? `Toolchain ${built}. Last bundle ${when}.`
+            : `Toolchain ${built}.`;
+          render();
+        })
+        .catch(() => {
+          count.textContent = "The catalogue file did not load.";
+          grid.innerHTML =
+            '<p class="empty">versioning.json could not be read from this path. Confirm GitHub Pages is serving the 0.9 catalog.</p>';
+        });
+    </script>
+  </body>
+</html>
