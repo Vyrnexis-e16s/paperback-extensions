@@ -46,16 +46,6 @@
         overflow-x: hidden;
       }
 
-      .shutter {
-        pointer-events: none;
-        position: fixed;
-        inset: 0;
-        z-index: 20;
-        background: #000;
-        transform-origin: top;
-        animation: shutter 1.15s var(--ease) 0.05s forwards;
-      }
-
       .marks {
         pointer-events: none;
         position: fixed;
@@ -115,8 +105,6 @@
         font-size: clamp(2.7rem, 8vw, 5.4rem);
         line-height: 0.92;
         letter-spacing: -0.045em;
-        clip-path: inset(0 0 100% 0);
-        animation: unmask 1s var(--ease) 0.35s forwards;
       }
 
       .lede {
@@ -287,18 +275,6 @@
         clip: rect(0 0 0 0);
       }
 
-      @keyframes shutter {
-        to {
-          transform: translateY(-102%);
-        }
-      }
-
-      @keyframes unmask {
-        to {
-          clip-path: inset(0 0 0 0);
-        }
-      }
-
       @media (max-width: 720px) {
         .stage {
           width: min(100% - 1.6rem, 1140px);
@@ -321,19 +297,10 @@
           animation: none !important;
           transition: none !important;
         }
-
-        .shutter {
-          display: none;
-        }
-
-        h1 {
-          clip-path: none;
-        }
       }
     </style>
   </head>
   <body>
-    <div class="shutter" aria-hidden="true"></div>
     <div class="marks" aria-hidden="true"></div>
     <main class="stage">
       <header>

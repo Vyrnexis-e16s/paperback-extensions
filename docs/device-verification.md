@@ -2,7 +2,7 @@
 
 Record pass/fail with date. Do not mark device-verified without doing these on a TestFlight device.
 
-1. Open the 0.9 homepage (`…/0.9/stable/` or `npm run serve`) and tap **Add to Paperback**. Do not use the Inkdex URL.
+1. Open the catalog website (`https://vyrnexis-e16s.github.io/paperback-extensions/` or `npm run serve`) and tap **Add to Paperback**. Do not use the Inkdex URL.
 2. Confirm extensions appear across more than one source category.
 3. Install MangaDex, Webtoon, one manhwa source, and one additional source from the list.
 4. Search a known public title on each.

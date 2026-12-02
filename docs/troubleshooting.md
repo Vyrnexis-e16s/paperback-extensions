@@ -2,7 +2,7 @@
 
 | Symptom                              | Likely cause                                                      | What to do                                                                                                                  |
 | ------------------------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Repository does not appear           | Wrong base URL, 0.8 app, Pages not deployed                       | Confirm 0.9 (208/209) and the hosted `.../0.9/stable` URL                                                                   |
+| Repository does not appear           | Wrong base URL, 0.8 app, Pages not deployed                       | Confirm 0.9 (208/209) and https://vyrnexis-e16s.github.io/paperback-extensions/                                              |
 | Blank cover                          | Stale image URL or source down                                    | Reload Metadata. Do not replace with unrelated artwork                                                                      |
 | Empty chapter list                   | Site changed, Cloudflare, or title removed                        | Retry later; if persistent, open a `broken-source` issue                                                                    |
 | History row missing details          | App-side missing-details path (fixed in 209) or missing extension | Keep the row; reinstall the original source ID; do not reset iCloud                                                         |

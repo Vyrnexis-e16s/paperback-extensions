@@ -1,15 +1,17 @@
 # Paperback Extensions (0.9)
 
+Website: [https://vyrnexis-e16s.github.io/paperback-extensions/](https://vyrnexis-e16s.github.io/paperback-extensions/)
+
 This repository publishes a Paperback 0.9 source catalog. Bundles are produced with `@paperback/toolchain` and `@paperback/types` **1.0.0-alpha.92**, the same public stack used by the current Inkdex registries.
 
 The intended client is TestFlight **0.9 (209)**. Build **0.9 (208)** is kept as a regression target. Paperback 0.8 cannot install these bundles, and 208 warns that a downgrade is unsupported.
 
 ## Installation
 
-On a device running Paperback 0.9, open:
+On a device running Paperback 0.9, open the [catalog website](https://vyrnexis-e16s.github.io/paperback-extensions/):
 
 ```
-https://Vyrnexis-e16s.github.io/paperback-extensions/0.9/stable/
+https://vyrnexis-e16s.github.io/paperback-extensions/
 ```
 
 Use **Add to Paperback** on that page, or paste the same URL in Settings → Extensions. The app reads `versioning.json` from the Pages path. A `github.com` repository URL will not install.
