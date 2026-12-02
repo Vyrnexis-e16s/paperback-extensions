@@ -14,7 +14,7 @@ On a device running Paperback 0.9, open the [catalog website](https://vyrnexis-e
 https://vyrnexis-e16s.github.io/paperback-extensions/
 ```
 
-Use **Add to Paperback** on that page, or paste the same URL in Settings → Extensions. The app reads `versioning.json` from the Pages path. A `github.com` repository URL will not install.
+Use **Add to Paperback** on that page, or paste the same URL in Settings → Extensions. The app reads `versioning.json` from the Pages path. A `github.com` repository URL will not install. On the catalog page, press `/` or `Ctrl+K` to find a source by name, or use the letter rail instead of scrolling the full list.
 
 Until Pages is reachable, serve a local bundle on the same network as the phone:
 

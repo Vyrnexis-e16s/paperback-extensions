@@ -17,7 +17,7 @@ On the iPhone/iPad that has Paperback 0.9, open:
 https://vyrnexis-e16s.github.io/paperback-extensions/
 ```
 
-Tap **Add to Paperback**, then confirm. The page lists every source. Source visibility in the app still follows Paperback’s own filters.
+Tap **Add to Paperback**, then confirm. The page lists every source. Press `/` or `Ctrl+K` to find one by name, or scrub the letter rail. Source visibility in the app still follows Paperback’s own filters.
 
 Do not use the Inkdex URL as this project's URL.
 

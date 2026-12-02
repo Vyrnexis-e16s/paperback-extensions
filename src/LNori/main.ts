@@ -2,26 +2,33 @@
 /* Copyright © 2026 Inkdex */
 
 import {
+  CookieStorageInterceptor,
   DiscoverSectionType,
   URL,
   type Chapter,
   type ChapterDetails,
+  type Cookie,
   type DiscoverSection,
   type DiscoverSectionItem,
   type ExtensionImpl,
   type PagedResults,
+  type Request,
   type SearchQuery,
   type SearchResultItem,
   type SourceManga,
 } from "@paperback/types";
 
 import { DOMAIN } from "./models";
-import { fetchHTML, mainRateLimiter } from "./network";
+import { fetchHTML, LNoriInterceptor, mainRateLimiter } from "./network";
 import { LNoriParser } from "./parser";
 import type LNoriConfig from "./pbconfig";
 
 export class LNoriExtension implements ExtensionImpl<typeof LNoriConfig> {
   parser = new LNoriParser();
+  cookieStorageInterceptor = new CookieStorageInterceptor({
+    storage: "stateManager",
+  });
+  interceptor = new LNoriInterceptor("lnori-interceptor");
 
   async getDiscoverSections(): Promise<DiscoverSection[]> {
     const discover_section: DiscoverSection[] = [];
@@ -116,7 +123,25 @@ export class LNoriExtension implements ExtensionImpl<typeof LNoriConfig> {
   }
 
   async initialise(): Promise<void> {
+    this.cookieStorageInterceptor.registerInterceptor();
+    this.interceptor.registerInterceptor();
     mainRateLimiter.registerInterceptor();
+  }
+
+  async cloudflareBypassCompleted(
+    _request: Request,
+    cookies: Cookie[],
+    _localStorage: Record<string, string>,
+  ): Promise<void> {
+    for (const cookie of cookies) {
+      if (
+        cookie.name.startsWith("cf") ||
+        cookie.name.startsWith("_cf") ||
+        cookie.name.startsWith("__cf")
+      ) {
+        this.cookieStorageInterceptor.setCookie(cookie);
+      }
+    }
   }
 }
 
