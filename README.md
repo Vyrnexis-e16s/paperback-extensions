@@ -1,6 +1,6 @@
 # Paperback Extensions (0.9)
 
-This repository publishes a Paperback 0.9 source catalog. The bundles are produced with `@paperback/toolchain` and `@paperback/types` **1.0.0-alpha.92**, which is the same public stack used by current 0.9 registries such as Inkdex.
+This repository publishes a Paperback 0.9 source catalog. Bundles are produced with `@paperback/toolchain` and `@paperback/types` **1.0.0-alpha.92**, the same public stack used by the current Inkdex registries.
 
 The intended client is TestFlight **0.9 (209)**. Build **0.9 (208)** is kept as a regression target. Paperback 0.8 cannot install these bundles, and 208 warns that a downgrade is unsupported.
 

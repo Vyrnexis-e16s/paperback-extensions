@@ -16,4 +16,5 @@ export default {
     SourceIntents.CLOUDFLARE_BYPASS_PROVIDING,
   ],
   developers: [{ name: "Vyrnexis-e16s" }],
+  badges: [],
 } satisfies ExtensionInfo;
